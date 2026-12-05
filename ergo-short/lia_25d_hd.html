@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>LIA 2.5D + 3D Ultra-Detalhe (2s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background: #5EA2BC;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 540px; height: 960px; }
+    #caption-layer {
+      position: absolute;
+      left: 0; right: 0; top: 80%;
+      transform: translateY(-50%);
+      display: flex; justify-content: center;
+      pointer-events: none; padding: 0 28px; z-index: 10;
+    }
+    #caption-text {
+      color: #fff;
+      font-size: 34px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 1.5px rgba(10, 14, 20, 0.92);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.65);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="caption-layer"><div id="caption-text">Amazon Ergo</div></div>
+  </div>
+  <script type="module" src="/src/lia_25d_hd.js"></script>
+</body>
+</html>

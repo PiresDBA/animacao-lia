@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>LIA 15s — Amazon Ergo (270x480 Teste)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 270px;
+      height: 480px;
+      overflow: hidden;
+      background: #5EA2BC;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 270px;
+      height: 480px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 270px; height: 480px; }
+    #caption-layer {
+      position: absolute;
+      left: 0; right: 0; top: 86%;
+      transform: translateY(-50%);
+      display: flex; justify-content: center;
+      pointer-events: none; padding: 0 12px; z-index: 10;
+    }
+    #caption-text {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 0.9px rgba(10, 14, 20, 0.95);
+      paint-order: stroke fill;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="caption-layer"><div id="caption-text">Ei, olha só</div></div>
+  </div>
+  <script type="module" src="/src/lia_15s_test.js"></script>
+</body>
+</html>

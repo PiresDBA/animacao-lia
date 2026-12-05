@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon Ergo — Documentário 3D Completo com LIA (1080x1920)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #5EA2BC;
+      font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 1080px; height: 1920px; }
+    #caption-layer {
+      position: absolute;
+      left: 0; right: 0; top: 79%;
+      transform: translateY(-50%);
+      display: flex; justify-content: center;
+      pointer-events: none; padding: 0 56px; z-index: 10;
+    }
+    #caption-text {
+      color: #ffffff;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 3.2px rgba(10, 14, 20, 0.95);
+      paint-order: stroke fill;
+      text-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.65),
+        0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="caption-layer"><div id="caption-text">E aí, tudo bem?</div></div>
+  </div>
+  <script type="module" src="/src/ergo_doc_hd.js"></script>
+</body>
+</html>

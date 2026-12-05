@@ -1,0 +1,12 @@
+node_modules/
+frames*/
+audio*/
+output/*.mp4
+public/assets/*.hdr
+public/assets/*.glb
+public/assets/*.jpg
+public/lia-seq/
+public/lia-half/
+spin_lbl/
+*.png
+*.log

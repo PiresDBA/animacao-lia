@@ -16,108 +16,109 @@ export const LIA_CLIPS = [
   // --- Apresentação & Fala ---
   {
     id: "stand",
-    label: "Base Parada",
+    label: "Base Parada (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 474,
+    h: 677,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_mascot_breathing_and_s__48993949_720p_837e8574.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro respirando suave",
+    videoCrop: { x: 0.30, y: 0.04, w: 0.37, h: 0.94 },
+    note: "MP4 720p · Corpo inteiro respirando suave (94f)",
   },
   {
     id: "talk",
-    label: "Falando (Frente Suave)",
+    label: "Apresentando (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 474,
+    h: 662,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_mascot_presenting_to_c__d11838a8_720p_6d30552e.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Apresentando com cabeça estável",
+    videoCrop: { x: 0.30, y: 0.05, w: 0.37, h: 0.92 },
+    lipSyncVisemes: { closed: 75, slight: 88, medium: 93, wide: 78, blink: 84 },
+    note: "MP4 720p · Corpo inteiro apresentando p/ câmera (94f)",
   },
   {
     id: "wave",
-    label: "Acenando Oi",
+    label: "Acenando Oi (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 550,
+    h: 662,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_waving_paw_0aced3de_720p_58a0fa14.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro acenando oi",
+    videoCrop: { x: 0.27, y: 0.05, w: 0.43, h: 0.92 },
+    note: "MP4 720p · Corpo inteiro acenando oi (94f)",
   },
   {
     id: "wave_bye",
-    label: "Tchau Empolgado",
+    label: "Tchau Empolgado (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 538,
+    h: 662,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Brown_dachshund_waving_goodbye_a49ba9f8_720p_40d31338.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro dando tchau (sem corte!)",
+    videoCrop: { x: 0.29, y: 0.05, w: 0.42, h: 0.92 },
+    note: "MP4 720p · Corpo inteiro dando tchau (94f, patas reais)",
   },
   {
     id: "idle_left",
-    label: "Ouvindo (Esquerda)",
+    label: "Ouvindo (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
+    n: 94,
+    w: 474,
     h: 655,
     mode: "full_body",
     defaultMotion: "static_right",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_listening_on_green_screen_35bb2545_720p_53ab3db5.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro ouvindo p/ esquerda",
+    videoCrop: { x: 0.32, y: 0.06, w: 0.37, h: 0.91 },
+    note: "MP4 720p · Corpo inteiro ouvindo p/ esquerda (94f)",
   },
   {
     id: "idle_right_blink",
-    label: "Piscando (Direita)",
+    label: "Sorrindo / Piscando (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 474,
+    h: 670,
     mode: "full_body",
     defaultMotion: "static_left",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_mascot_smiling_on_gree__aae2cdc7_720p_91b550ea.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro sorrindo p/ direita",
+    videoCrop: { x: 0.30, y: 0.04, w: 0.37, h: 0.93 },
+    note: "MP4 720p · Corpo inteiro sorrindo e piscando (94f)",
   },
   {
     id: "thumbs_right",
-    label: "Joinha (Direita)",
+    label: "Joinha (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 614,
-    h: 655,
+    n: 94,
+    w: 550,
+    h: 662,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_giving_thumbs_up_30c60bcb_720p_bf0637af.mp4",
-    videoCrop: { x: 0.26, y: 0.04, w: 0.48, h: 0.91 },
-    note: "Novo 720p · Corpo inteiro dando joinha",
+    videoCrop: { x: 0.27, y: 0.05, w: 0.43, h: 0.92 },
+    note: "MP4 720p · Corpo inteiro dando joinha (94f)",
   },
   {
     id: "thumbs_left",
@@ -141,6 +142,7 @@ export const LIA_CLIPS = [
     h: 780,
     mode: "waist_and_paws",
     recon: { donorYStart: 0.725, overlapPx: 28, xOffsetFrac: -0.048, scale: 1.14, featherPx: 22, flipDonor: false, keepTail: true },
+    lipSyncVisemes: { closed: 20, slight: 45, medium: 70, wide: 70 },
     defaultMotion: "static_left",
     fps: 20,
     note: "Cortado na barriga · Cintura e pés reconstruídos",
@@ -154,6 +156,7 @@ export const LIA_CLIPS = [
     h: 684,
     mode: "waist_and_paws",
     recon: { donorYStart: 0.735, overlapPx: 26, xOffsetFrac: -0.244, scale: 1.08, featherPx: 20, flipDonor: false, keepTail: true },
+    lipSyncVisemes: { closed: 20, slight: 45, medium: 70, wide: 70 },
     defaultMotion: "static_left",
     fps: 20,
     note: "Cortado na barriga · Cintura e pés alinhados sob o corpo",
@@ -173,18 +176,18 @@ export const LIA_CLIPS = [
   },
   {
     id: "eureka_idea",
-    label: "Ideia Genial / AHA!",
+    label: "Ideia Genial / AHA! (720p)",
     category: "apresentacao",
-    n: 96,
-    w: 640,
-    h: 670,
+    n: 94,
+    w: 614,
+    h: 684,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_pointing_upward_75147a41_720p_aab570ff.mp4",
-    videoCrop: { x: 0.25, y: 0.03, w: 0.50, h: 0.93 },
-    note: "Novo 720p · Corpo inteiro apontando ideia genial",
+    videoCrop: { x: 0.26, y: 0.03, w: 0.48, h: 0.95 },
+    note: "MP4 720p · Corpo inteiro apontando ideia genial (94f)",
   },
   {
     id: "talk_calm_omni",
@@ -433,18 +436,18 @@ export const LIA_CLIPS = [
   },
   {
     id: "mind_blown",
-    label: "Mente Explodindo",
+    label: "Mente Explodindo (720p)",
     category: "reacoes",
-    n: 96,
-    w: 691,
-    h: 670,
+    n: 94,
+    w: 640,
+    h: 713,
     mode: "full_body",
     defaultMotion: "static_center",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_mascot_reacting_in_ama__e5d9a43b_720p_0bb04997.mp4",
-    videoCrop: { x: 0.24, y: 0.02, w: 0.54, h: 0.93 },
-    note: "Novo 720p · Corpo inteiro explodindo a mente",
+    videoCrop: { x: 0.23, y: 0.00, w: 0.50, h: 0.99 },
+    note: "MP4 720p · Corpo inteiro explodindo a mente c/ halo (94f)",
   },
   {
     id: "thinking_chin",
@@ -520,23 +523,23 @@ export const LIA_CLIPS = [
     defaultMotion: "peek_top_right",
     fps: 18,
     pingPong: true,
-    note: "Ancorado no canto superior direito",
+    note: "Ancorado no canto superior direito (17 frames animados)",
   },
   {
     id: "peek_top_down",
-    label: "Pendurada pelo Topo",
+    label: "Espiando pelo Topo (720p)",
     category: "bordas",
-    n: 96,
-    w: 819,
-    h: 684,
+    n: 94,
+    w: 768,
+    h: 713,
     mode: "edge_peek",
     edge: "top",
     defaultMotion: "peek_top",
     fps: 24,
     isGeneratedVideo: true,
     videoUrl: "/assets/aistudio/Dachshund_mascot_peeking_and_waving_982079c6_720p_c0ca869d.mp4",
-    videoCrop: { x: 0.18, y: 0.0, w: 0.64, h: 0.95 },
-    note: "Novo 720p · Ancorada de cabeça p/ baixo na borda superior",
+    videoCrop: { x: 0.20, y: 0.00, w: 0.60, h: 0.99 },
+    note: "MP4 720p · Desce de ponta-cabeça do topo, orelha cai e acena (94f)",
   },
 ];
 
@@ -663,6 +666,7 @@ export class LiaAssetEngine {
     this.chromaCanvas = document.createElement("canvas");
     this.chromaCtx = this.chromaCanvas.getContext("2d", { willReadFrequently: true });
     this.videoMap = new Map();
+    this.failedVideos = new Set();
     this.keyedImageCache = new Map();
     this.lastValidFrameByClip = new Map();
   }
@@ -676,12 +680,12 @@ export class LiaAssetEngine {
       const b = d[i + 2];
       const maxRB = r > b ? r : b;
       const greenDiff = g - maxRB;
-      if (g > 95 && greenDiff > 42) {
+      if (g > 110 && greenDiff > 54) {
         d[i + 3] = 0;
-      } else if (g > 80 && greenDiff > 18) {
-        const alpha = Math.max(0, Math.min(255, Math.round(255 * (1 - (greenDiff - 18) / 24))));
+      } else if (g > 90 && greenDiff > 24) {
+        const alpha = Math.max(0, Math.min(255, Math.round(255 * (1 - (greenDiff - 24) / 30))));
         d[i + 3] = alpha;
-        d[i + 1] = Math.min(g, maxRB + 12);
+        d[i + 1] = Math.min(g, maxRB + 14);
       }
     }
     ctx.putImageData(frame, 0, 0);
@@ -694,66 +698,56 @@ export class LiaAssetEngine {
       const data = await res.json();
       const items = Array.isArray(data.items) ? data.items : [];
 
-      const niceNames = {
-        talk_calm: "Fala Limpa",
-        thinking_chin: "Pensando / Desconfiada",
-        eureka_idea: "Ideia Genial AHA",
-        adjust_glasses: "Ajeitando Óculos",
-        mind_blown: "Mente Explodindo",
-        point_up_cta: "Apontando p/ Cima CTA",
-        peek_top_down: "Pendurada pelo Topo",
-      };
+      const niceMatchers = [
+        { test: /peeking_and_waving|peek_top/i, label: "Espiando pelo Topo (MP4)", category: "bordas", mode: "edge_peek", edge: "top", motion: "peek_top" },
+        { test: /pointing_upward|eureka_idea/i, label: "Ideia Genial / AHA! (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /reacting_in_ama|mind_blown/i, label: "Mente Explodindo (MP4)", category: "reacoes", mode: "full_body", motion: "static_center" },
+        { test: /breathing_and_s/i, label: "Base Parada 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /presenting_to_c/i, label: "Apresentando 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /waving_paw/i, label: "Acenando Oi 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /waving_goodbye/i, label: "Tchau 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /listening_on_green/i, label: "Ouvindo 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_right" },
+        { test: /smiling_on_gree/i, label: "Sorrindo 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_left" },
+        { test: /thumbs_up/i, label: "Joinha 720p (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /talk_calm/i, label: "Fala Limpa (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+        { test: /thinking_chin/i, label: "Pensando / Desconfiada (MP4)", category: "reacoes", mode: "full_body", motion: "static_center" },
+        { test: /adjust_glasses/i, label: "Ajeitando Óculos (MP4)", category: "reacoes", mode: "full_body", motion: "static_center" },
+        { test: /point_up_cta/i, label: "Apontando p/ Cima CTA (MP4)", category: "apresentacao", mode: "full_body", motion: "static_center" },
+      ];
 
-      const seenPresetImage = new Set();
       const added = [];
 
       for (const item of items) {
-        const isVideo = item.type === "video";
-        if (isVideo && LIA_CLIPS.some((c) => c.videoUrl === item.url)) continue;
-        const baseName = item.filename.replace(/\.(mp4|webm|png|jpg|jpeg|webp)$/i, "");
-        const matchedKey = Object.keys(niceNames).find(
-          (k) => item.filename.startsWith(`${k}_`) || item.filename.startsWith(`upload_${k}_`)
-        );
+        // STRICT MOTION-ONLY RULE: reject all static images (.jpg/.png/.webp) from Motor da LIA
+        if (item.type !== "video") continue;
+        if (LIA_CLIPS.some((c) => c.videoUrl === item.url)) continue;
 
-        // Keep only the newest generated reference image per preset to avoid duplicate cards
-        if (!isVideo && matchedKey) {
-          if (seenPresetImage.has(matchedKey)) continue;
-          seenPresetImage.add(matchedKey);
-        }
-
+        const baseName = item.filename.replace(/\.(mp4|webm)$/i, "");
         const id = `gen_${baseName}`;
         if (CLIP_MAP[id]) continue;
 
-        const isTopPeek =
-          item.filename.startsWith("peek_top_down_") ||
-          item.filename.includes("peek_top");
-
+        const matched = niceMatchers.find((m) => m.test.test(item.filename));
         const readableUpload = baseName
           .replace(/^upload_/, "")
           .replace(/_\d{10,}$/, "")
-          .replace(/_/g, " ");
-
-        const label = matchedKey
-          ? `${niceNames[matchedKey]} (${isVideo ? "Vídeo" : "Pose"})`
-          : `${readableUpload || "Clipe"} (${isVideo ? "Vídeo" : "Pose"})`;
+          .replace(/_/g, " ")
+          .trim();
 
         const clip = {
           id,
-          label,
-          category: "gerados",
-          n: isVideo ? 96 : 1,
+          label: matched ? matched.label : `${readableUpload || "Clipe"} (MP4)`,
+          category: matched ? matched.category : "gerados",
+          n: 96,
           w: 720,
           h: 1280,
-          mode: isTopPeek ? "edge_peek" : "full_body",
-          defaultMotion: isTopPeek ? "peek_top" : "static_center",
+          mode: matched ? matched.mode : "full_body",
+          edge: matched?.edge,
+          defaultMotion: matched ? matched.motion : "static_center",
           fps: 24,
-          isGeneratedVideo: isVideo,
-          isGeneratedImage: !isVideo,
-          videoUrl: isVideo ? item.url : undefined,
-          imageUrl: !isVideo ? item.url : undefined,
-          note: isVideo
-            ? "Vídeo importado/gerado · Chroma Key automático"
-            : "Pose gerada em corpo inteiro · Chroma Key automático",
+          isGeneratedVideo: true,
+          isOmniGenerated: true,
+          videoUrl: item.url,
+          note: "Vídeo MP4 animado · Chroma Key automático",
         };
         LIA_CLIPS.push(clip);
         CLIP_MAP[id] = clip;
@@ -786,7 +780,10 @@ export class LiaAssetEngine {
     return { img: null, frameNo: 1, loading: true };
   }
 
-  getKeyedVideoSprite(clip, localTimeSec) {
+  getKeyedVideoSprite(clip, localTimeSec, lipSync = null) {
+    if (this.failedVideos.has(clip.id)) {
+      return { img: null, frameNo: 1, loading: false, failed: true };
+    }
     let vid = this.videoMap.get(clip.id);
     if (!vid) {
       vid = document.createElement("video");
@@ -794,12 +791,35 @@ export class LiaAssetEngine {
       vid.crossOrigin = "anonymous";
       vid.muted = true;
       vid.loop = true;
+      vid.preload = "auto";
       vid.playsInline = true;
+      vid.addEventListener("error", () => {
+        this.failedVideos.add(clip.id);
+      });
       vid.play().catch(() => {});
       this.videoMap.set(clip.id, vid);
     }
-    if (vid.paused && vid.readyState >= 2) {
-      vid.play().catch(() => {});
+    if (vid.error) {
+      this.failedVideos.add(clip.id);
+      return { img: null, frameNo: 1, loading: false, failed: true };
+    }
+    if (lipSync && lipSync.pauseWhenSilent && !lipSync.speaking) {
+      if (vid.readyState >= 2 && !vid.paused) vid.pause();
+    } else {
+      if (vid.readyState >= 2 && vid.duration > 0.2) {
+        const expected = localTimeSec % vid.duration;
+        if (Math.abs(vid.currentTime - expected) > 0.65) {
+          try {
+            vid.currentTime = expected;
+          } catch {
+            // ignore seek during initial decode
+          }
+        }
+      }
+      if (vid.playbackRate !== 1.0) vid.playbackRate = 1.0;
+      if (vid.paused && vid.readyState >= 2) {
+        vid.play().catch(() => {});
+      }
     }
     if (vid.readyState < 2 || !vid.videoWidth || !vid.videoHeight) {
       return { img: null, frameNo: 1, loading: true };
@@ -807,6 +827,13 @@ export class LiaAssetEngine {
 
     const vw = vid.videoWidth;
     const vh = vid.videoHeight;
+    if (!clip.videoCrop && (clip.w !== vw || clip.h !== vh)) {
+      clip.w = vw;
+      clip.h = vh;
+    }
+    if (vid.duration && Number.isFinite(vid.duration) && vid.duration > 0.2) {
+      clip.n = Math.max(2, Math.round(vid.duration * (clip.fps || 24)));
+    }
     const crop = clip.videoCrop;
     const sx = crop ? Math.round(vw * crop.x) : 0;
     const sy = crop ? Math.round(vh * crop.y) : 0;
@@ -837,10 +864,15 @@ export class LiaAssetEngine {
       img.crossOrigin = "anonymous";
       img.onload = () => {
         this.imageCache.set(url, img);
-        if (this.imageCache.size > 260) {
-          const oldest = this.imageCache.keys().next().value;
-          if (!oldest.includes("/wave/f_18.png")) {
-            this.imageCache.delete(oldest);
+        if (this.imageCache.size > 340) {
+          for (const key of this.imageCache.keys()) {
+            if (
+              !key.includes("/wave/f_18.png") &&
+              !this.protectedUrls?.has(key)
+            ) {
+              this.imageCache.delete(key);
+              break;
+            }
           }
         }
         this.inFlight.delete(url);
@@ -932,16 +964,64 @@ export class LiaAssetEngine {
     }
   }
 
-  getFrameSyncOrLoad(clip, localTimeSec) {
-    if (clip.isGeneratedVideo) {
-      return this.getKeyedVideoSprite(clip, localTimeSec);
+  // Preload all verified zero-tongue lip-sync viseme PNGs + lower-body donor immediately
+  // so talking cues have 100% instant, flicker-free syllable sync from second 0.00!
+  preloadLipSyncAssets() {
+    this.ensureDonor();
+    if (!this.protectedUrls) this.protectedUrls = new Set();
+    for (const clip of LIA_CLIPS) {
+      if (!clip.lipSyncVisemes) continue;
+      const frames = new Set(Object.values(clip.lipSyncVisemes));
+      for (const fn of frames) {
+        const url = this.getFrameUrl(clip.id, fn);
+        this.protectedUrls.add(url);
+        this.loadImage(url);
+      }
+    }
+  }
+
+  getFrameSyncOrLoad(clip, localTimeSec, lipSync = null) {
+    if (clip.isGeneratedVideo && !this.failedVideos.has(clip.id)) {
+      const res = this.getKeyedVideoSprite(clip, localTimeSec, lipSync);
+      if (!res.failed) {
+        return res;
+      }
+      // Video missing on disk -> automatically fall through to GitHub PNG frame sequence!
     }
     if (clip.isGeneratedImage) {
       return this.getKeyedImageSprite(clip);
     }
-    const frameNo = this.computeFrameNumber(clip, localTimeSec);
+
+    // REAL SYLLABLE-DRIVEN VISEME LIP-SYNC (when clip has verified zero-tongue visemes!)
+    if (lipSync && lipSync.useVisemes && clip.lipSyncVisemes) {
+      const v = clip.lipSyncVisemes;
+      const lvl = Math.max(0, Math.min(3, lipSync.speechLevel || 0));
+      let frameNo = v.closed;
+      if (lvl === 1) frameNo = v.slight;
+      else if (lvl === 2) frameNo = v.medium;
+      else if (lvl >= 3) frameNo = v.wide;
+
+      // Subtle natural eye blink every ~3.6 seconds (140ms) when blink viseme exists
+      if (v.blink && lvl >= 1 && (localTimeSec % 3.6) > 3.46) {
+        frameNo = v.blink;
+      }
+
+      const url = this.getFrameUrl(clip.id, frameNo);
+      const cached = this.imageCache.get(url);
+      if (cached) {
+        this.lastValidFrameByClip.set(clip.id, cached);
+        return { img: cached, frameNo, loading: false };
+      }
+      this.loadImage(url);
+      const prev = this.lastValidFrameByClip.get(clip.id) || null;
+      return { img: prev, frameNo, loading: !prev };
+    }
+
+    const effectiveTime =
+      lipSync && lipSync.pauseWhenSilent && !lipSync.speaking ? 0 : localTimeSec;
+    const frameNo = this.computeFrameNumber(clip, effectiveTime);
     const url = this.getFrameUrl(clip.id, frameNo);
-    this.prefetchClip(clip, localTimeSec, 6);
+    this.prefetchClip(clip, effectiveTime, 8);
     const cached = this.imageCache.get(url);
     if (cached) {
       this.lastValidFrameByClip.set(clip.id, cached);
@@ -1202,15 +1282,16 @@ export function renderLiaStage(ctx, canvasW, canvasH, options) {
     const y = -drawH * (1 - slide) - 8;
     ctx.drawImage(sprite, x, y, drawW, drawH);
   } else if (motion === "peek_top") {
-    const enter = easeOutBack(clamp01(localTime / 0.4));
-    const exit = cueDuration > 0.8 && localTime > cueDuration - 0.28
-      ? clamp01((cueDuration - localTime) / 0.28)
+    const enter = easeOutBack(clamp01(localTime / 0.26));
+    const exit = cueDuration > 0.8 && localTime > cueDuration - 0.26
+      ? clamp01((cueDuration - localTime) / 0.26)
       : 1;
-    const drop = enter * exit;
-    const drawH = canvasH * (isVertical ? 0.44 : 0.62) * scaleMultiplier;
+    const drop = Math.min(1.0, enter * exit);
+    const drawH = canvasH * (isVertical ? 0.42 : 0.62) * scaleMultiplier;
     const drawW = drawH * aspect;
     const x = canvasW * manualX - drawW / 2;
-    const y = -drawH * (1 - drop) - 6 + Math.sin(localTime * 3.5) * 4;
+    // Keep upper edge anchored tightly at y <= 0 so shoulders never detach from the top frame border
+    const y = -drawH * (1 - drop) - 4;
     ctx.drawImage(sprite, x, y, drawW, drawH);
   } else {
     // 3. Full-stage presenter placement & motion

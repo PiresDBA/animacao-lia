@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-05T12:55:00-08:00",
+  "project": "lia-mascot-studio",
+  "note": "Initial architecture graph generated from repository structure; run `graphify update .` locally to refresh with full AST analysis.",
+  "nodes": [
+    { "id": "CONTRATO.md", "type": "doc", "role": "Engineering contract & invariants" },
+    { "id": "AGENT.md", "type": "doc", "role": "Agent quickstart & reading order" },
+    { "id": "CHECKPOINT.md", "type": "doc", "role": "Approved production milestones" },
+    { "id": "server.ts", "type": "server", "role": "Express server, Gemini & YouTube Data API v3 proxy" },
+    { "id": "youtubeI18n.ts", "type": "server", "role": "PT/EN/ES SRT cues, YouTube localizations & dubbing scripts" },
+    { "id": "index.html", "type": "entry", "role": "Motor da LIA studio UI" },
+    { "id": "src/studio.js", "type": "frontend", "role": "Motor da LIA controller & MP4 uploader" },
+    { "id": "src/liaEngine.js", "type": "frontend", "role": "38 animated LIA clips engine (zero static images)" },
+    { "id": "short_ia_fuga.html", "type": "entry", "role": "Short 3D IA Fuga player + YouTube publish modal" },
+    { "id": "src/shortIaFuga.js", "type": "frontend", "role": "Three.js 3D short, English Viral Thumb cover & YouTube publisher UI" },
+    { "id": "src/shortIaAudio.js", "type": "frontend", "role": "Master AudioContext voice clock & SFX director" },
+    { "id": "gerador.html", "type": "entry", "role": "Omni 1.2 Flash pose/video generator UI" },
+    { "id": "src/generator.js", "type": "frontend", "role": "Gemini image & Omni video generation controller" },
+    { "id": "ergo_doc_hd.html", "type": "entry", "role": "Amazon Ergo 3D documentary page" },
+    { "id": "src/ergo_doc_hd.js", "type": "frontend", "role": "Amazon Ergo 3D scene & choreography" }
+  ],
+  "edges": [
+    { "from": "AGENT.md", "to": "graphify-out/GRAPH_REPORT.md", "relation": "references" },
+    { "from": "AGENT.md", "to": "CONTRATO.md", "relation": "references" },
+    { "from": "AGENT.md", "to": "CHECKPOINT.md", "relation": "references" },
+    { "from": "server.ts", "to": "youtubeI18n.ts", "relation": "imports" },
+    { "from": "index.html", "to": "src/studio.js", "relation": "loads" },
+    { "from": "src/studio.js", "to": "src/liaEngine.js", "relation": "imports" },
+    { "from": "src/studio.js", "to": "server.ts", "relation": "calls:/api/lia/generated,/api/lia/upload" },
+    { "from": "short_ia_fuga.html", "to": "src/shortIaFuga.js", "relation": "loads" },
+    { "from": "src/shortIaFuga.js", "to": "src/liaEngine.js", "relation": "imports" },
+    { "from": "src/shortIaFuga.js", "to": "src/shortIaAudio.js", "relation": "imports" },
+    { "from": "src/shortIaFuga.js", "to": "server.ts", "relation": "calls:/api/youtube/*" },
+    { "from": "src/shortIaAudio.js", "to": "server.ts", "relation": "calls:/api/lia/tts*" },
+    { "from": "gerador.html", "to": "src/generator.js", "relation": "loads" },
+    { "from": "src/generator.js", "to": "server.ts", "relation": "calls:/api/lia/generate-*" },
+    { "from": "ergo_doc_hd.html", "to": "src/ergo_doc_hd.js", "relation": "loads" }
+  ]
+}

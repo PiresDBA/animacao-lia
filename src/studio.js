@@ -57,6 +57,7 @@ const stageHint = document.getElementById("stage-hint");
 const toastEl = document.getElementById("toast");
 const btnUploadClip = document.getElementById("btn-upload-clip");
 const uploadClipInput = document.getElementById("upload-clip-input");
+const clipCountSub = document.getElementById("clip-count-sub");
 
 // Inspector Controls
 const inspectorTitle = document.getElementById("inspector-clip-title");
@@ -90,6 +91,14 @@ function showToast(msg) {
 
 function getTotalTimelineDuration() {
   return state.timeline.reduce((acc, c) => acc + Math.max(0.5, Number(c.duration) || 2), 0);
+}
+
+function getSingleClipDuration(clip) {
+  if (!clip) return 4.0;
+  if (clip.isGeneratedVideo) return 4.0;
+  const fps = clip.fps || 24;
+  const totalFrames = clip.pingPong ? Math.max(2, (clip.n - 1) * 2) : Math.max(1, clip.n);
+  return Math.max(2.0, Math.min(9.0, totalFrames / fps));
 }
 
 function getCueAtTime(t) {
@@ -162,10 +171,15 @@ function modeStatusLabel(clip) {
 // UI Renderers
 // ============================================================================
 function renderClipLibrary() {
+  if (clipCountSub) {
+    const mp4Count = LIA_CLIPS.filter((c) => c.isGeneratedVideo).length;
+    const seqCount = LIA_CLIPS.length - mp4Count;
+    clipCountSub.textContent = `${LIA_CLIPS.length} clipes animados · 0 estáticas · ${seqCount} seq + ${mp4Count} MP4s`;
+  }
   const q = state.search.trim().toLowerCase();
   const filtered = LIA_CLIPS.filter((c) => {
     if (state.category === "gerados") {
-      if (c.category !== "gerados" && !c.isOmniGenerated) return false;
+      if (c.category !== "gerados" && !c.isGeneratedVideo) return false;
     } else if (state.category !== "all" && c.category !== state.category) {
       return false;
     }
@@ -447,7 +461,8 @@ btnRestart.addEventListener("click", () => {
 });
 
 scrubber.addEventListener("input", () => {
-  const total = state.playbackMode === "timeline" ? getTotalTimelineDuration() : 4.0;
+  const activeClip = CLIP_MAP[state.selectedClipId] || LIA_CLIPS[0];
+  const total = state.playbackMode === "timeline" ? getTotalTimelineDuration() : getSingleClipDuration(activeClip);
   state.globalTime = (Number(scrubber.value) / 1000) * total;
 });
 
@@ -612,7 +627,8 @@ function tick(now) {
   prevNow = now;
 
   const isTimeline = state.playbackMode === "timeline" && state.timeline.length > 0;
-  const totalDur = isTimeline ? getTotalTimelineDuration() : 4.0;
+  const activeSingleClip = CLIP_MAP[state.selectedClipId] || LIA_CLIPS[0];
+  const totalDur = isTimeline ? getTotalTimelineDuration() : getSingleClipDuration(activeSingleClip);
 
   if (state.playing) {
     state.globalTime += dt;
@@ -643,12 +659,12 @@ function tick(now) {
       renderClipLibrary();
     }
   } else {
-    clip = CLIP_MAP[state.selectedClipId] || LIA_CLIPS[0];
+    clip = activeSingleClip;
     motion = state.singleClipMotion;
     caption = state.singleClipCaption;
     reconstruct = state.singleClipReconstruct;
     localTime = state.globalTime;
-    cueDuration = 4.0;
+    cueDuration = totalDur;
   }
 
   const { img, frameNo } = engine.getFrameSyncOrLoad(clip, localTime);
@@ -679,30 +695,42 @@ function tick(now) {
 if (btnUploadClip && uploadClipInput) {
   btnUploadClip.addEventListener("click", () => uploadClipInput.click());
   uploadClipInput.addEventListener("change", async () => {
-    const files = Array.from(uploadClipInput.files || []);
-    if (!files.length) return;
+    const files = Array.from(uploadClipInput.files || []).filter((f) =>
+      /\.(mp4|webm)$/i.test(f.name) || f.type.startsWith("video/")
+    );
+    if (!files.length) {
+      showToast("Envie apenas vídeos animados (.mp4 ou .webm). Imagens estáticas não entram no motor.");
+      uploadClipInput.value = "";
+      return;
+    }
     btnUploadClip.disabled = true;
     btnUploadClip.textContent = "Importando...";
     let okCount = 0;
+    let lastError = "";
     try {
       for (const file of files) {
         const res = await fetch("/api/lia/upload", {
           method: "POST",
           headers: {
-            "Content-Type": file.type || "application/octet-stream",
-            "x-upload-filename": file.name,
+            "Content-Type": file.type || "video/mp4",
+            "x-upload-filename": encodeURIComponent(file.name),
           },
           body: file,
         });
-        if (res.ok) okCount++;
+        if (res.ok) {
+          okCount++;
+        } else {
+          const errJson = await res.json().catch(() => ({}));
+          lastError = errJson.error || `HTTP ${res.status}`;
+        }
       }
       const added = await engine.loadGeneratedVideoClips();
       if (added.length > 0) {
-        state.category = "gerados";
-        filterTabs.forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-cat") === "gerados")
-        );
         const latest = added[0];
+        state.category = latest.category || "gerados";
+        filterTabs.forEach((b) =>
+          b.classList.toggle("active", b.getAttribute("data-cat") === state.category)
+        );
         state.playbackMode = "clip";
         state.selectedClipId = latest.id;
         state.singleClipMotion = latest.defaultMotion || "static_center";
@@ -712,15 +740,15 @@ if (btnUploadClip && uploadClipInput) {
       }
       showToast(
         okCount > 0
-          ? `${okCount} arquivo(s) importado(s) com Chroma Key automático!`
-          : "Não foi possível importar o arquivo."
+          ? `${okCount} vídeo(s) MP4 importado(s) com Chroma Key automático!`
+          : `Falha ao importar: ${lastError || "verifique o arquivo."}`
       );
-    } catch {
-      showToast("Erro ao importar arquivo.");
+    } catch (err) {
+      showToast(`Erro ao importar vídeo: ${err?.message || "falha de rede"}`);
     } finally {
       uploadClipInput.value = "";
       btnUploadClip.disabled = false;
-      btnUploadClip.textContent = "Importar MP4 / Pose";
+      btnUploadClip.textContent = "Importar MP4 / WebM";
     }
   });
 }

@@ -18,6 +18,7 @@
       <nav class="topnav" aria-label="Navegação principal">
         <a href="/" class="active">Motor da LIA</a>
         <a href="/gerador.html">Gerador Omni 1.2</a>
+        <a href="/short_ia_fuga.html">Short 3D: IA Fuga</a>
         <a href="/ergo_doc_hd.html">Documentário 3D</a>
         <a href="/short_8s.html">Short 8s</a>
       </nav>
@@ -29,7 +30,7 @@
       <aside class="panel-left" aria-label="Biblioteca de movimentos da LIA">
         <div class="panel-head">
           <h1 class="panel-title">Movimentos da LIA</h1>
-          <p class="panel-sub">37 clipes reais · 10 em 720p, 4 do Omni, reconstruídos e bordas</p>
+          <p id="clip-count-sub" class="panel-sub">38 clipes animados · 0 imagens estáticas · 24 sequências + 14 MP4s</p>
           <input id="clip-search" class="search-input" type="search" placeholder="Buscar gesto (surto, laser, espiar...)" aria-label="Buscar gesto" />
           <div class="filter-tabs" role="tablist" aria-label="Filtrar categoria">
             <button type="button" class="filter-tab active" data-cat="all">Todos</button>
@@ -37,13 +38,13 @@
             <button type="button" class="filter-tab" data-cat="movimento">Palco</button>
             <button type="button" class="filter-tab" data-cat="reacoes">Surtos</button>
             <button type="button" class="filter-tab" data-cat="bordas">Bordas</button>
-            <button type="button" class="filter-tab" data-cat="gerados">Gerados</button>
+            <button type="button" class="filter-tab" data-cat="gerados">MP4s</button>
           </div>
         </div>
         <div id="clip-list" class="clip-list"></div>
         <div class="footer-actions">
-          <input id="upload-clip-input" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/webp" multiple style="display:none" />
-          <button type="button" id="btn-upload-clip" class="btn-secondary" style="width:100%">Importar MP4 / Pose</button>
+          <input id="upload-clip-input" type="file" accept="video/mp4,video/webm" multiple style="display:none" />
+          <button type="button" id="btn-upload-clip" class="btn-secondary" style="width:100%">Importar MP4 / WebM</button>
         </div>
       </aside>
 

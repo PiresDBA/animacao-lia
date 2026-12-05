@@ -2999,35 +2999,86 @@ if (btnYtUpload) {
       ytResultBox.className = "yt-result-box hidden";
       ytResultBox.textContent = "";
     }
-    showYoutubeProgress("Transferindo vídeo para o servidor...", 10);
+    showYoutubeProgress("Iniciando sessão de envio seguro no YouTube...", 6);
 
     try {
       const tags = String(ytTagsInput?.value || "")
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean);
-      const meta = {
-        title: String(ytTitleInput?.value || "").trim(),
-        description: String(ytDescInput?.value || "").trim(),
-        privacyStatus: ytPrivacySelect?.value || "private",
-        publishMultiLang: Boolean(ytMultiLangCheck?.checked),
-        tags,
-      };
-      const mime = blob.type || (selectedUploadFile?.name.endsWith(".mp4") ? "video/mp4" : "video/webm");
-      const res = await fetch("/api/youtube/upload", {
+      const filename = selectedUploadFile?.name || "short_3d_ia_fuga.webm";
+      const mimeType =
+        blob.type ||
+        (filename.toLowerCase().endsWith(".mp4")
+          ? "video/mp4"
+          : filename.toLowerCase().endsWith(".mov")
+            ? "video/quicktime"
+            : "video/webm");
+
+      const initRes = await fetch("/api/youtube/upload/init", {
         method: "POST",
-        headers: {
-          "Content-Type": mime,
-          "x-youtube-meta": encodeURIComponent(JSON.stringify(meta)),
-        },
-        body: blob,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: String(ytTitleInput?.value || "").trim(),
+          description: String(ytDescInput?.value || "").trim(),
+          privacyStatus: ytPrivacySelect?.value || "private",
+          publishMultiLang: Boolean(ytMultiLangCheck?.checked),
+          tags,
+          totalSize: blob.size,
+          mimeType,
+          filename,
+        }),
       });
-      const initData = await res.json().catch(() => ({}));
-      if (!res.ok || !initData?.jobId) {
-        throw new Error(initData.error || `Falha ao iniciar envio (HTTP ${res.status})`);
+      const initData = await initRes.json().catch(() => ({}));
+      if (!initRes.ok || !initData?.uploadId) {
+        throw new Error(initData.error || `Falha ao iniciar envio (HTTP ${initRes.status})`);
       }
 
-      const data = await pollYoutubeJob(initData.jobId);
+      const uploadId = initData.uploadId;
+      const chunkSize = Number(initData.chunkSize) || 4 * 1024 * 1024;
+      const totalSize = blob.size;
+      const totalMb = (totalSize / (1024 * 1024)).toFixed(1);
+      let offset = 0;
+      let data = null;
+
+      while (offset < totalSize) {
+        const end = Math.min(offset + chunkSize - 1, totalSize - 1);
+        const chunk = blob.slice(offset, end + 1);
+        const isFinal = end === totalSize - 1;
+        const sentMb = ((end + 1) / (1024 * 1024)).toFixed(1);
+        const pct = Math.min(88, Math.max(10, Math.round(((offset) / totalSize) * 80) + 8));
+        showYoutubeProgress(
+          isFinal
+            ? `Finalizando envio (${totalMb} MB · ${initData.format || "vídeo"}) + legendas PT/EN/ES...`
+            : `Enviando vídeo em blocos: ${sentMb} / ${totalMb} MB (${Math.round(((end + 1) / totalSize) * 100)}%)...`,
+          pct
+        );
+
+        const chunkRes = await fetch("/api/youtube/upload/chunk", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/octet-stream",
+            "x-youtube-upload-id": uploadId,
+            "x-chunk-start": String(offset),
+            "x-chunk-end": String(end),
+          },
+          body: chunk,
+        });
+        const chunkData = await chunkRes.json().catch(() => ({}));
+        if (!chunkRes.ok) {
+          throw new Error(chunkData.error || `Falha no envio do bloco (HTTP ${chunkRes.status})`);
+        }
+        if (chunkData.done && chunkData.result) {
+          data = chunkData.result;
+          break;
+        }
+        offset = end + 1;
+      }
+
+      if (!data?.videoId) {
+        throw new Error("O YouTube não retornou o ID final do vídeo.");
+      }
+
       if (ytExistingVideoIdInput && data?.videoId) {
         ytExistingVideoIdInput.value = data.videoId;
       }

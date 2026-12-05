@@ -749,6 +749,289 @@ async function startServer() {
     res.json(job);
   });
 
+  // --------------------------------------------------------------------------
+  // Chunked YouTube Resumable Upload (4 MB chunks -> bypasses HTTP 413 proxy limits!)
+  // --------------------------------------------------------------------------
+  const CHUNK_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB (exact multiple of 256 KB required by YouTube)
+  const MAX_CHUNKED_VIDEO_BYTES = 1024 * 1024 * 1024; // 1 GB max
+
+  interface YoutubeChunkSession {
+    id: string;
+    uploadLocation: string;
+    accessToken: string;
+    totalSize: number;
+    uploadedBytes: number;
+    mimeType: string;
+    formatLabel: string;
+    privacyStatus: string;
+    publishMultiLang: boolean;
+    appliedLocalizations: string[];
+    createdAt: number;
+  }
+
+  const youtubeChunkSessions = new Map<string, YoutubeChunkSession>();
+
+  function pruneOldChunkSessions() {
+    const cutoff = Date.now() - 30 * 60 * 1000;
+    for (const [id, sess] of youtubeChunkSessions.entries()) {
+      if (sess.createdAt < cutoff) youtubeChunkSessions.delete(id);
+    }
+  }
+
+  function resolveVideoMime(rawMime: string, filename = ""): { mime: string; label: string } {
+    const m = String(rawMime || "").toLowerCase();
+    const f = String(filename || "").toLowerCase();
+    if (m.includes("mp4") || f.endsWith(".mp4") || f.endsWith(".m4v")) {
+      return { mime: "video/mp4", label: "MP4" };
+    }
+    if (m.includes("quicktime") || f.endsWith(".mov")) {
+      return { mime: "video/quicktime", label: "MOV" };
+    }
+    if (m.includes("x-matroska") || f.endsWith(".mkv")) {
+      return { mime: "video/x-matroska", label: "MKV" };
+    }
+    if (m.includes("avi") || f.endsWith(".avi")) {
+      return { mime: "video/x-msvideo", label: "AVI" };
+    }
+    return { mime: "video/webm", label: "WebM (nativo YouTube)" };
+  }
+
+  app.post("/api/youtube/upload/init", async (req, res) => {
+    try {
+      pruneOldChunkSessions();
+      const creds = getYoutubeEnvCredentials();
+      if (!creds.configured) {
+        res.status(503).json({
+          error:
+            "Credenciais do YouTube não configuradas no servidor. Adicione YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET e YOUTUBE_REFRESH_TOKEN em Settings > Secrets.",
+        });
+        return;
+      }
+
+      const body = req.body ?? {};
+      const title = String(body.title || "").trim().slice(0, 100);
+      if (title.length < 3) {
+        res.status(400).json({ error: "O título do vídeo deve ter pelo menos 3 caracteres." });
+        return;
+      }
+      const totalSize = Number(body.totalSize || 0);
+      if (!Number.isInteger(totalSize) || totalSize < 1024 || totalSize > MAX_CHUNKED_VIDEO_BYTES) {
+        res.status(400).json({ error: "Tamanho de vídeo inválido (mínimo 1 KB, máximo 1 GB)." });
+        return;
+      }
+
+      const description = String(body.description || "").trim().slice(0, 5000);
+      const privacyStatus = ALLOWED_PRIVACY.has(body.privacyStatus)
+        ? String(body.privacyStatus)
+        : "private";
+      const publishMultiLang = body.publishMultiLang !== false;
+      const tags = Array.isArray(body.tags)
+        ? body.tags
+            .map((t: unknown) => String(t).trim().slice(0, 40))
+            .filter(Boolean)
+            .slice(0, 25)
+        : ["Shorts", "IA", "Tecnologia"];
+
+      const { mime: uploadMime, label: formatLabel } = resolveVideoMime(
+        String(body.mimeType || ""),
+        String(body.filename || "")
+      );
+
+      const accessToken = await refreshYoutubeAccessToken(creds);
+      const snippetPayload: any = {
+        snippet: {
+          title,
+          description,
+          tags,
+          categoryId: "28", // Science & Technology
+          defaultLanguage: "pt-BR",
+          defaultAudioLanguage: "pt-BR",
+        },
+        status: {
+          privacyStatus,
+          selfDeclaredMadeForKids: false,
+        },
+      };
+
+      const parts = ["snippet", "status"];
+      const appliedLocalizations = ["pt-BR"];
+      if (publishMultiLang) {
+        parts.push("localizations");
+        snippetPayload.localizations = {
+          en: YOUTUBE_LOCALIZATIONS.en,
+          es: YOUTUBE_LOCALIZATIONS.es,
+        };
+        appliedLocalizations.push("en", "es");
+      }
+
+      const initRes = await fetch(
+        `https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=${parts.join(",")}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json; charset=UTF-8",
+            "X-Upload-Content-Length": String(totalSize),
+            "X-Upload-Content-Type": uploadMime,
+          },
+          body: JSON.stringify(snippetPayload),
+        }
+      );
+
+      if (!initRes.ok) {
+        const errText = await initRes.text().catch(() => "");
+        res.status(initRes.status >= 400 && initRes.status < 600 ? initRes.status : 502).json({
+          error: `YouTube recusou o início do upload (${initRes.status}): ${errText.slice(0, 260)}`,
+        });
+        return;
+      }
+
+      const uploadLocation = initRes.headers.get("location") || "";
+      if (!uploadLocation.startsWith("https://www.googleapis.com/")) {
+        res.status(502).json({ error: "URL de upload resumable inválida retornada pelo YouTube." });
+        return;
+      }
+
+      const uploadId = crypto.randomUUID();
+      youtubeChunkSessions.set(uploadId, {
+        id: uploadId,
+        uploadLocation,
+        accessToken,
+        totalSize,
+        uploadedBytes: 0,
+        mimeType: uploadMime,
+        formatLabel,
+        privacyStatus,
+        publishMultiLang,
+        appliedLocalizations,
+        createdAt: Date.now(),
+      });
+
+      res.json({
+        uploadId,
+        chunkSize: CHUNK_SIZE_BYTES,
+        format: formatLabel,
+      });
+    } catch (err) {
+      const { status, message } = extractApiError(err);
+      res.status(status).json({ error: message });
+    }
+  });
+
+  app.post(
+    "/api/youtube/upload/chunk",
+    express.raw({
+      type: "*/*",
+      limit: "8mb",
+    }),
+    async (req, res) => {
+      try {
+        const uploadId = String(req.headers["x-youtube-upload-id"] || "").trim();
+        if (!/^[a-f0-9-]{8,40}$/i.test(uploadId)) {
+          res.status(400).json({ error: "ID de sessão de upload inválido." });
+          return;
+        }
+        const sess = youtubeChunkSessions.get(uploadId);
+        if (!sess) {
+          res.status(404).json({ error: "Sessão de upload não encontrada ou expirada. Tente novamente." });
+          return;
+        }
+
+        const chunkBuf = req.body;
+        if (!Buffer.isBuffer(chunkBuf) || chunkBuf.length === 0) {
+          res.status(400).json({ error: "Bloco de vídeo vazio." });
+          return;
+        }
+
+        const start = Number(req.headers["x-chunk-start"]);
+        const end = Number(req.headers["x-chunk-end"]);
+        if (
+          !Number.isInteger(start) ||
+          !Number.isInteger(end) ||
+          start !== sess.uploadedBytes ||
+          end < start ||
+          end >= sess.totalSize ||
+          end - start + 1 !== chunkBuf.length
+        ) {
+          res.status(400).json({ error: "Intervalo de bytes do bloco de vídeo inválido." });
+          return;
+        }
+
+        const isFinal = end === sess.totalSize - 1;
+        const putRes = await fetch(sess.uploadLocation, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${sess.accessToken}`,
+            "Content-Type": sess.mimeType,
+            "Content-Length": String(chunkBuf.length),
+            "Content-Range": `bytes ${start}-${end}/${sess.totalSize}`,
+          },
+          body: new Uint8Array(chunkBuf),
+        });
+
+        // 308 Resume Incomplete = chunk accepted by YouTube, continue with next chunk
+        if (putRes.status === 308) {
+          sess.uploadedBytes = end + 1;
+          const pct = Math.round((sess.uploadedBytes / sess.totalSize) * 100);
+          res.json({ done: false, uploadedBytes: sess.uploadedBytes, progress: pct });
+          return;
+        }
+
+        const ytData = (await putRes.json().catch(() => ({}))) as any;
+        if (!putRes.ok || !ytData?.id) {
+          youtubeChunkSessions.delete(uploadId);
+          const msg = ytData?.error?.message || `HTTP ${putRes.status}`;
+          res.status(putRes.status >= 400 && putRes.status < 600 ? putRes.status : 502).json({
+            error: `Falha ao enviar bloco ao YouTube: ${msg}`,
+          });
+          return;
+        }
+
+        const videoId = String(ytData.id);
+        if (!/^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
+          youtubeChunkSessions.delete(uploadId);
+          res.status(502).json({ error: "ID de vídeo inesperado retornado pelo YouTube." });
+          return;
+        }
+
+        // Publish PT-BR, EN, ES synced SRT captions after final chunk completes
+        const captionResults: Array<{ lang: string; label: string; ok: boolean; error?: string }> = [];
+        if (sess.publishMultiLang) {
+          const tracks: Array<{ lang: string; code: "pt" | "en" | "es"; label: string }> = [
+            { lang: "pt-BR", code: "pt", label: "Português (Brasil)" },
+            { lang: "en", code: "en", label: "English" },
+            { lang: "es", code: "es", label: "Español" },
+          ];
+          for (const tr of tracks) {
+            const srt = buildSrtForLang(tr.code);
+            const capRes = await uploadYoutubeCaptionTrack(sess.accessToken, videoId, tr.lang, tr.label, srt);
+            captionResults.push({ lang: tr.lang, label: tr.label, ok: capRes.ok, error: capRes.error });
+          }
+        }
+
+        youtubeChunkSessions.delete(uploadId);
+        res.json({
+          done: true,
+          isFinal,
+          result: {
+            videoId,
+            privacyStatus: sess.privacyStatus,
+            shortsUrl: `https://youtube.com/shorts/${videoId}`,
+            studioUrl: `https://studio.youtube.com/video/${videoId}/edit`,
+            translationsUrl: `https://studio.youtube.com/video/${videoId}/translations`,
+            format: sess.formatLabel,
+            sizeBytes: sess.totalSize,
+            localizations: sess.appliedLocalizations,
+            captions: captionResults,
+          },
+        });
+      } catch (err) {
+        const { status, message } = extractApiError(err);
+        res.status(status).json({ error: message });
+      }
+    }
+  );
+
   app.post(
     "/api/youtube/upload",
     express.raw({

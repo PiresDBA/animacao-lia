@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Ergo 3D + LIA — Gerador Omni 1.2</title>
+  <meta name="description" content="Gerador de novos movimentos da mascote LIA com imagens-base de corpo inteiro e vídeos econômicos de 4s em Omni 1.2 Flash prontos para Google Vids." />
+  <meta property="og:title" content="Amazon Ergo 3D + LIA — Gerador Omni 1.2" />
+  <meta property="og:description" content="Gerador de novos movimentos da mascote LIA com imagens-base de corpo inteiro e vídeos econômicos de 4s em Omni 1.2 Flash prontos para Google Vids." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="gen-shell">
+    <header class="topbar">
+      <a href="/" class="brand-mark">LIA Mascot Studio</a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="/">Motor da LIA</a>
+        <a href="/gerador.html" class="active">Gerador Omni 1.2</a>
+        <a href="/ergo_doc_hd.html">Documentário 3D</a>
+        <a href="/short_8s.html">Short 8s</a>
+      </nav>
+      <a href="/" class="btn-secondary topbar-cta">Abrir Palco</a>
+    </header>
+
+    <main class="gen-workspace">
+      <!-- Left Sidebar: 7 Recommended New LIA Movements + Custom -->
+      <aside class="gen-sidebar" aria-label="Presets de novos movimentos">
+        <div class="panel-head">
+          <h1 class="panel-title">Novos Movimentos</h1>
+          <p class="panel-sub">7 poses prontas (imagem + vídeo 4s = 14 prompts) · sem copiar e colar</p>
+        </div>
+        <div id="preset-list" class="preset-list"></div>
+        <div class="sidebar-footer">
+          <button type="button" id="btn-gen-all" class="btn-primary batch-btn">Gerar Todas as 7 Poses</button>
+          <p id="batch-status" class="batch-status mono">Gera imagem + vídeo 4s das pendentes</p>
+        </div>
+      </aside>
+
+      <!-- Main Generation Workbench -->
+      <section class="gen-main" aria-label="Estúdio de geração Omni 1.2">
+        <div class="gen-toolbar">
+          <div class="toolbar-meta">
+            <h2 id="active-preset-title" class="toolbar-title">Fala Limpa (Cabeça Estável)</h2>
+            <p id="active-preset-desc" class="toolbar-desc">Corpo inteiro falando suave com cabeça firme para narrações longas.</p>
+          </div>
+          <div class="toolbar-controls">
+            <button type="button" id="btn-gen-both" class="btn-primary">Gerar Pose + Vídeo 4s</button>
+            <div class="segmented" role="group" aria-label="Duração do vídeo">
+              <button type="button" data-duration="3s">3s</button>
+              <button type="button" data-duration="4s" class="active">4s</button>
+              <button type="button" data-duration="6s">6s</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Resolução e custo">
+              <button type="button" data-resolution="360p" class="active">360p Econômico</button>
+              <button type="button" data-resolution="720p">720p HD Vids</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Proporção">
+              <button type="button" data-aspect="9:16" class="active">9:16</button>
+              <button type="button" data-aspect="16:9">16:9</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+        <div class="gen-cards">
+          <!-- Step 1: Reference Keyframe Image -->
+          <article class="gen-card">
+            <div class="card-head">
+              <div>
+                <div class="step-label">Passo 1 · Imagem-Base</div>
+                <h3 class="card-title">Pose de Corpo Inteiro (Chroma Verde)</h3>
+              </div>
+              <button type="button" id="btn-copy-img-prompt" class="btn-ghost">Copiar prompt</button>
+            </div>
+
+            <textarea id="img-prompt" class="prompt-box" rows="5" aria-label="Prompt da imagem-base"></textarea>
+
+            <div class="card-actions">
+              <button type="button" id="btn-gen-image" class="btn-primary">Gerar Imagem-Base</button>
+              <a id="btn-dl-image" class="btn-secondary hidden" download>Baixar PNG</a>
+              <span id="img-status" class="status-text mono"></span>
+            </div>
+
+            <div class="media-preview" id="img-preview-box">
+              <img id="img-preview" alt="Prévia da pose da LIA" referrerpolicy="no-referrer" />
+              <div id="img-preview-caption" class="media-caption">Referência oficial da LIA (stand/f_01.png) — clique em Gerar Imagem-Base para criar a nova pose</div>
+            </div>
+          </article>
+
+          <!-- Step 2: Cheap 4s Omni 1.2 Flash Video -->
+          <article class="gen-card">
+            <div class="card-head">
+              <div>
+                <div class="step-label">Passo 2 · Omni 1.2 Flash</div>
+                <h3 class="card-title">Vídeo Curto 4s (Pronto p/ Google Vids)</h3>
+              </div>
+              <button type="button" id="btn-copy-vid-prompt" class="btn-ghost">Copiar prompt</button>
+            </div>
+
+            <textarea id="vid-prompt" class="prompt-box" rows="5" aria-label="Prompt do vídeo Omni 1.2"></textarea>
+
+            <div class="card-actions">
+              <button type="button" id="btn-gen-video" class="btn-primary">Gerar Vídeo 4s (Omni 1.2)</button>
+              <a id="btn-dl-video" class="btn-secondary hidden" download>Baixar MP4</a>
+              <span id="vid-status" class="status-text mono"></span>
+            </div>
+
+            <div class="media-preview" id="vid-preview-box">
+              <video id="vid-preview" class="hidden" controls loop playsinline></video>
+              <div id="vid-empty" class="media-empty">
+                <p>O vídeo de 4 segundos em chroma verde aparece aqui após gerar.</p>
+                <p class="media-empty-sub">Usa automaticamente a imagem do Passo 1 (ou a LIA base se pular direto para o vídeo).</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Persisted Gallery of Generated Assets -->
+        <section class="gallery-section" aria-label="Arquivos gerados salvos">
+          <div class="gallery-head">
+            <h3 class="card-title">Arquivos Gerados Salvos</h3>
+            <span id="gallery-count" class="mono status-text">0 arquivos</span>
+          </div>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/generator.js"></script>
+</body>
+</html>

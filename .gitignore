@@ -3,8 +3,8 @@
 venv/
 node_modules/
 __pycache__/
+*.mp4
+*.wav
 *.pth
 *.safetensors
 .DS_Store
-ergo-short/output/amazon_ergo_documentario_lia_1080p.mp4
-ergo-short/output/amazon_ergo_documentario_lia_v2_lipsync_1080p.mp4

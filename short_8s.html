@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Ergo 3D — Short 8s</title>
+  <meta name="description" content="3D Three.js documentary and short animations explaining Amazon Ergo Mixture-of-Experts architecture." />
+  <meta property="og:title" content="Amazon Ergo 3D + LIA" />
+  <meta property="og:description" content="3D Three.js documentary and short animations explaining Amazon Ergo Mixture-of-Experts architecture." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #5EA2BC;
+      font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    #caption-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 78%;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      padding: 0 64px;
+      z-index: 10;
+    }
+    #caption-text {
+      color: #ffffff;
+      font-size: 66px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 2.5px rgba(10, 14, 20, 0.92);
+      paint-order: stroke fill;
+      text-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.55),
+        0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="caption-layer">
+      <div id="caption-text">Como o Ergo</div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

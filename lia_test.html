@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>LIA 3D — Teste 4s</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 360px;
+      height: 640px;
+      overflow: hidden;
+      background: #5EA2BC;
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+    #app {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 360px; height: 640px; }
+    #caption-layer {
+      position: absolute;
+      left: 0; right: 0; top: 80%;
+      transform: translateY(-50%);
+      display: flex; justify-content: center;
+      pointer-events: none; padding: 0 20px; z-index: 10;
+    }
+    #caption-text {
+      color: #fff;
+      font-size: 23px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-text-stroke: 1.1px rgba(10, 14, 20, 0.92);
+      paint-order: stroke fill;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="caption-layer"><div id="caption-text">Olha o Ergo</div></div>
+  </div>
+  <script type="module" src="/src/lia_test.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+{
+  "fps": 30,
+  "totalFrames": 2063,
+  "totalSec": 68.767,
+  "segments": [
+    {
+      "id": "s01",
+      "startSec": 0.2,
+      "endSec": 7.523,
+      "durationSec": 7.323,
+      "text": "E aí, tudo bem? A Amazon acabou de revelar o Ergo, a primeira inteligência artificial gigante de pesos abertos dela!"
+    },
+    {
+      "id": "s02",
+      "startSec": 7.703,
+      "endSec": 13.575,
+      "durationSec": 5.872,
+      "text": "Eu sou a Lia, e vem girar comigo ao redor desse roteador pra entender por que todo mundo está falando dele!"
+    },
+    {
+      "id": "s03",
+      "startSec": 13.795,
+      "endSec": 19.563,
+      "durationSec": 5.768,
+      "text": "Aqui dentro moram um vírgula um trilhão de parâmetros divididos em vinte blocos especialistas!"
+    },
+    {
+      "id": "s04",
+      "startSec": 19.743,
+      "endSec": 25.823,
+      "durationSec": 6.08,
+      "text": "Se uma IA comum ligasse esse trilhão inteiro a cada palavra, o servidor fritava e ficava uma carroça!"
+    },
+    {
+      "id": "s05",
+      "startSec": 26.023,
+      "endSec": 30.051,
+      "durationSec": 4.027,
+      "text": "É aí que entra o segredo da Mistura de Especialistas do Ergo!"
+    },
+    {
+      "id": "s06",
+      "startSec": 30.211,
+      "endSec": 37.849,
+      "durationSec": 7.639,
+      "text": "Para cada palavra, o roteador escolhe só cinquenta e cinco bilhões de parâmetros: apenas cinco por cento do cérebro aceso por vez!"
+    },
+    {
+      "id": "s07",
+      "startSec": 38.029,
+      "endSec": 42.481,
+      "durationSec": 4.451,
+      "text": "Os outros noventa e cinco por cento ficam descansando, economizando energia absurda!"
+    },
+    {
+      "id": "s08",
+      "startSec": 42.701,
+      "endSec": 50.988,
+      "durationSec": 8.287,
+      "text": "E olha essa torre de memória: ele lê um milhão de tokens de uma vez, cabe um sistema inteiro de código sem esquecer nada!"
+    },
+    {
+      "id": "s09",
+      "startSec": 51.168,
+      "endSec": 58.842,
+      "durationSec": 7.673,
+      "text": "Rodando nos chips Trainium três na AWS ou baixado no Hugging Face, ele trabalha sozinho como um verdadeiro agente!"
+    },
+    {
+      "id": "s10",
+      "startSec": 59.042,
+      "endSec": 68.301,
+      "durationSec": 9.259,
+      "text": "Força de um trilhão com velocidade de cinco por cento. Esse é o Amazon Ergo! Curtiu? Segue o Núcleo ponto Lia!"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.031,
+      "text": "E aí, tudo bem?"
+    },
+    {
+      "start": 2.031,
+      "end": 3.984,
+      "text": "A Amazon revelou"
+    },
+    {
+      "start": 3.984,
+      "end": 5.326,
+      "text": "o novo Ergo"
+    },
+    {
+      "start": 5.326,
+      "end": 7.703,
+      "text": "IA gigante aberta!"
+    },
+    {
+      "start": 7.703,
+      "end": 8.878,
+      "text": "Eu sou a Lia"
+    },
+    {
+      "start": 8.878,
+      "end": 10.444,
+      "text": "Vem girar comigo"
+    },
+    {
+      "start": 10.444,
+      "end": 11.814,
+      "text": "nesse roteador"
+    },
+    {
+      "start": 11.814,
+      "end": 13.795,
+      "text": "pra entender tudo!"
+    },
+    {
+      "start": 13.795,
+      "end": 15.403,
+      "text": "Aqui dentro moram"
+    },
+    {
+      "start": 15.403,
+      "end": 16.443,
+      "text": "1,1 trilhão"
+    },
+    {
+      "start": 16.443,
+      "end": 17.672,
+      "text": "de parâmetros"
+    },
+    {
+      "start": 17.672,
+      "end": 19.743,
+      "text": "em 20 especialistas!"
+    },
+    {
+      "start": 19.743,
+      "end": 21.214,
+      "text": "Se ligasse tudo"
+    },
+    {
+      "start": 21.214,
+      "end": 22.587,
+      "text": "a cada palavra"
+    },
+    {
+      "start": 22.587,
+      "end": 24.352,
+      "text": "o servidor fritava"
+    },
+    {
+      "start": 24.352,
+      "end": 26.023,
+      "text": "e travava tudo!"
+    },
+    {
+      "start": 26.023,
+      "end": 27.749,
+      "text": "Aí entra o segredo"
+    },
+    {
+      "start": 27.749,
+      "end": 28.708,
+      "text": "Mistura de"
+    },
+    {
+      "start": 28.708,
+      "end": 30.211,
+      "text": "Especialistas!"
+    },
+    {
+      "start": 30.211,
+      "end": 31.936,
+      "text": "A cada palavra"
+    },
+    {
+      "start": 31.936,
+      "end": 34.523,
+      "text": "escolhe só 55 bilhões"
+    },
+    {
+      "start": 34.523,
+      "end": 36.371,
+      "text": "Apenas 5% aceso"
+    },
+    {
+      "start": 36.371,
+      "end": 38.029,
+      "text": "de cada vez!"
+    },
+    {
+      "start": 38.029,
+      "end": 39.164,
+      "text": "Os outros 95%"
+    },
+    {
+      "start": 39.164,
+      "end": 40.648,
+      "text": "ficam descansando"
+    },
+    {
+      "start": 40.648,
+      "end": 42.701,
+      "text": "economizando energia!"
+    },
+    {
+      "start": 42.701,
+      "end": 44.68,
+      "text": "E olha a memória"
+    },
+    {
+      "start": 44.68,
+      "end": 46.906,
+      "text": "1 milhão de tokens"
+    },
+    {
+      "start": 46.906,
+      "end": 48.762,
+      "text": "Cabe um sistema"
+    },
+    {
+      "start": 48.762,
+      "end": 51.168,
+      "text": "inteiro de código!"
+    },
+    {
+      "start": 51.168,
+      "end": 53.425,
+      "text": "Nos chips Trainium 3"
+    },
+    {
+      "start": 53.425,
+      "end": 55.456,
+      "text": "ou no Hugging Face"
+    },
+    {
+      "start": 55.456,
+      "end": 57.149,
+      "text": "ele age sozinho"
+    },
+    {
+      "start": 57.149,
+      "end": 59.042,
+      "text": "como um agente!"
+    },
+    {
+      "start": 59.042,
+      "end": 61.567,
+      "text": "Força de 1 trilhão"
+    },
+    {
+      "start": 61.567,
+      "end": 63.671,
+      "text": "agilidade de 5%"
+    },
+    {
+      "start": 63.671,
+      "end": 65.635,
+      "text": "Esse é o Ergo!"
+    },
+    {
+      "start": 65.635,
+      "end": 68.867,
+      "text": "Segue o Núcleo.Lia!"
+    }
+  ]
+}

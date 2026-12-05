@@ -1,0 +1,6 @@
+{
+  "name": "Amazon Ergo 3D + LIA",
+  "description": "3D Three.js documentary and short animations explaining Amazon Ergo Mixture-of-Experts architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

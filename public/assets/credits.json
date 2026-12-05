@@ -1,0 +1,32 @@
+[
+  {
+    "asset": "sky_4k.hdr",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_48d_partly_cloudy_puresky_4k.hdr",
+    "license": "CC0"
+  },
+  {
+    "asset": "grass_diff.jpg",
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+    "license": "CC0"
+  },
+  {
+    "asset": "grass_nor.jpg",
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+    "license": "CC0"
+  },
+  {
+    "asset": "grass_arm.jpg",
+    "source": "https://polyhaven.com/a/leafy_grass",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_arm_2k.jpg",
+    "license": "CC0"
+  },
+  {
+    "asset": "person.glb (Michelle.glb)",
+    "source": "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/Michelle.glb",
+    "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/Michelle.glb",
+    "license": "Mixamo / Three.js example asset (free for demo/non-commercial)"
+  }
+]
